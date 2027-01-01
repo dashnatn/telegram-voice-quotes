@@ -1,0 +1,82 @@
+--- a/src/components/chat/contextMenu.ts
++++ b/src/components/chat/contextMenu.ts
+@@ -1163,6 +1163,18 @@
+           return !date.elements[0] || isNodeFullyInsideRange(getAppWindow().getSelection().getRangeAt(0), getLinkFirstChild(date.elements[0]));
+         })())
+     }, {
++      icon: 'message_quote',
++      text: 'Quote',
++      onClick: this.onVoiceQuoteClick,
++      verify: async() => !this.isLegacy &&
++        this.getMessageDocument()?.type === 'voice' &&
++        this.getMessageDocument().duration >= 1 &&
++        !(this.message as Message.message).media?.hasOwnProperty('ttl_seconds') &&
++        !isEphemeralMessage(this.message) && !isAnchoredEphemeralMessage(this.message) &&
++        !isLocalMessage(this.message) && canReplyToMessage(this.message) &&
++        this.hasComposer() && this.chat.type !== ChatType.Scheduled &&
++        await this.chat.canReplyHere()
++    }, {
+       icon: 'reply',
+       text: 'Reply',
+       onClick: this.onReplyClick,
+@@ -2521,6 +2533,60 @@
+     }
+   };
+ 
++  private onVoiceQuoteClick = () => {
++    const {chat, message} = this;
++    const {input, peerId} = chat;
++    const duration = Math.floor(this.getMessageDocument().duration);
++    const doc = getAppWindow().document;
++    const dialog = doc.createElement('dialog');
++    dialog.style.cssText = 'background:var(--surface-color,#222);color:var(--primary-text-color,#fff);border:none;padding:20px;border-radius:20px;width:min(360px,92vw);text-align:center';
++    const title = doc.createElement('strong');
++    const format = (n: number) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
++    const slider = (label: string, value: number) => {
++      const row = doc.createElement('label');
++      row.style.cssText = 'display:block;margin:18px 0;text-align:left';
++      const range = doc.createElement('input');
++      range.type = 'range';
++      range.style.cssText = 'display:block;width:100%;accent-color:var(--primary-color,#3390ec)';
++      range.min = '0';
++      range.max = String(duration);
++      range.value = String(value);
++      row.append(label, range);
++      dialog.append(row);
++      return range;
++    };
++    dialog.append(title);
++    const start = slider('Start', 0);
++    const end = slider('End', duration);
++    const refresh = () => {
++      start.max = String(end.valueAsNumber - 1);
++      end.min = String(start.valueAsNumber + 1);
++      title.textContent = format(start.valueAsNumber) + ' – ' + format(end.valueAsNumber);
++    };
++    start.oninput = end.oninput = refresh;
++    refresh();
++    const action = (label: string, handler: () => void) => {
++      const button = doc.createElement('button');
++      button.style.cssText = 'padding:10px 20px;color:var(--primary-color,#3390ec);font-weight:bold';
++      button.textContent = label;
++      button.onclick = handler;
++      dialog.append(button);
++    };
++    action('Cancel', () => dialog.close());
++    action('Quote', async() => {
++      dialog.close();
++      if(chat.peerId !== peerId || chat.input !== input || !await chat.canReplyHere()) return;
++      const reply = input.getChatInputReplyToFromMessage(message);
++      await input.initMessageReply(reply);
++      if(chat.peerId === peerId && chat.input === input && input.getReplyTo()?.replyToMsgId === message.mid) {
++        input.insertAtCaret(title.textContent + ' ', undefined, false);
++      }
++    });
++    dialog.onclose = () => dialog.remove();
++    doc.body.append(dialog);
++    dialog.showModal();
++  };
++
+   private onReplyClick = async() => {
+     const {peerId, message} = this;
+     const replyTo = this.chat.input.getChatInputReplyToFromMessage(message);
