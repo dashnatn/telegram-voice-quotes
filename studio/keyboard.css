@@ -1,0 +1,99 @@
+#keyboard {
+  position: absolute;
+  z-index: 4;
+  width: 100%;
+  height: 284px;
+  bottom: 0;
+  background: linear-gradient(145deg, #34333ae8, #1c1c23fa);
+  backdrop-filter: blur(19px);
+  border-radius: 24px 24px 0 0;
+  padding: 0 6px;
+  box-shadow: inset 0 1px 1px #fff3;
+  transform: translateY(100%);
+}
+#keyboard div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+#keyboard i {
+  font: 23px Inter;
+  height: 40px;
+  width: 33px;
+  display: grid;
+  place-items: center;
+  background: #63626a;
+  border-radius: 9px;
+  box-shadow:
+    0 1px 2px #111,
+    inset 0 1px 1px #fff2;
+}
+#keyboard.caps i:not(.space, .num) {
+  text-transform: uppercase;
+}
+#keyboard .predict {
+  height: 36px;
+  margin-bottom: 3px;
+}
+#keyboard b {
+  font: 16px Inter;
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid #fff3;
+}
+#keyboard b:last-child {
+  border: 0;
+}
+#keyboard i.mod {
+  width: 44px;
+  background: #414148;
+  font-size: 19px;
+}
+#keyboard i.mod:first-child {
+  margin-right: 8px;
+}
+#keyboard i.mod:last-child {
+  margin-left: 8px;
+}
+#keyboard i.num {
+  width: 89px;
+  background: #43434b;
+  font-size: 16px;
+}
+#keyboard .space {
+  flex: 1;
+  font-size: 16px;
+}
+#keyboard .base {
+  justify-content: space-between;
+  margin: 13px 22px;
+}
+#keyboard .base svg {
+  stroke-width: 1.6;
+  width: 26px;
+}
+#keyboard i.hit {
+  background: #aaa8b2;
+  transform: scale(1.09);
+}
+#bar.raised {
+  padding-bottom: 6px;
+}
+#bar.raised:after {
+  display: none;
+}
+#bar.raised #field:after {
+  content: "";
+  position: absolute;
+  left: var(--caret, 14px);
+  bottom: 11px;
+  width: 2px;
+  height: 21px;
+  border-radius: 1px;
+  background: #229bff;
+}
+#msg {
+  caret-color: transparent !important;
+}

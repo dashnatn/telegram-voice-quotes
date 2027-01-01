@@ -14,7 +14,7 @@ with sync_playwright() as pw:
           try {source.interval(-1,2)} catch(e) {return e instanceof RangeError}
         }""")
         page.click("#quote")
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(650)
         box = page.locator("#selection").bounding_box()
         for side, fraction in [("left", .6), ("right", .9)]:
             page.locator("#"+side).hover()

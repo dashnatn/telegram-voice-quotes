@@ -4,89 +4,120 @@
 />
 <title>Voice Quotes • Telegram concept</title>
 <link rel="stylesheet" href="style.css" />
-<main>
-  <header>
-    <strong>9:41</strong><i></i
-    ><svg width="73" height="16" viewBox="0 0 73 16" fill="white">
-      <path
-        d="M1 14v-4h3v4zm5 0V8h3v6zm5 0V5h3v9zm5 0V2h3v12zM24 5q9-8 18 0l-2 2q-7-6-14 0zm3 4q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3z"
-      />
-      <rect
-        x="47"
-        y="2"
-        width="23"
-        height="12"
-        rx="3"
-        stroke="white"
-        fill="none"
-      />
-      <rect x="49" y="4" width="19" height="8" rx="2" />
-      <path d="M72 6v4" stroke="white" />
-    </svg>
-  </header>
-  <nav>
-    <button aria-label="Reset demo" onclick="location.reload()">‹</button>
-    <div>
-      Maya
-      <div>online</div>
-    </div>
-    <b>M</b>
-  </nav>
-  <section id="chat">
-    <div class="date">Today</div>
-    <article class="photo">
-      <img src="lake.jpg" />
-      <footer>Made it to the lake<small>9:38</small></footer>
-    </article>
-    <article class="mine">
-      How quiet is it out there?<small>9:39 <em>✓✓</em></small>
-    </article>
-    <article>Turn your sound up<small>9:40</small></article>
-    <article id="note">
-      <button id="listen" aria-label="Play voice message"></button>
-      <div class="track">
-        <div id="wave"></div>
-        <small id="duration">0:10</small>
-      </div>
-      <small>9:40</small
-      ><button id="quote" aria-label="Quote voice message">❞</button>
-    </article>
-  </section>
-  <div id="bar">
-    <label title="Load audio"
-      ><svg viewBox="0 0 24 24">
+<div id="device">
+  <div id="keys"></div>
+  <main>
+    <header>
+      <strong>9:41</strong><i></i
+      ><svg width="73" height="16" viewBox="0 0 73 16" fill="white">
         <path
-          d="M8 13l7-7a2.5 2.5 0 0 1 3.5 3.5L9 19a4.5 4.5 0 0 1-6.4-6.4L13 2.2a6 6 0 0 1 8.5 8.5L11 21"
-        /></svg
-      ><input hidden id="file" type="file" accept="audio/*"
-    /></label>
-    <div id="field">
-      <div id="draft"></div>
-      <input id="msg" placeholder="Message" autocomplete="off" />
-    </div>
-    <button id="send" aria-label="Send">
-      <svg viewBox="0 0 24 24"><path d="M12 21V4m-8 8 8-8 8 8" /></svg>
-    </button>
-  </div>
-  <dialog id="edit">
-    <div class="head">
-      <button id="cancel">Cancel</button>Quote Voice Message<button id="done">
-        Done
+          d="M1 14v-4h3v4zm5 0V8h3v6zm5 0V5h3v9zm5 0V2h3v12zM24 5q9-8 18 0l-2 2q-7-6-14 0zm3 4q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3z"
+        />
+        <rect
+          x="47"
+          y="2"
+          width="23"
+          height="12"
+          rx="3"
+          stroke="white"
+          fill="none"
+        />
+        <rect x="49" y="4" width="19" height="8" rx="2" />
+        <path d="M72 6v4" stroke="white" />
+      </svg>
+    </header>
+    <nav>
+      <button aria-label="Reset demo" onclick="location.reload()">
+        <svg viewBox="0 0 24 24"><path d="M15.5 4 8 12l7.5 8" /></svg>
+      </button>
+      <div>
+        Maya
+        <div>online</div>
+      </div>
+      <b><img src="maya.jpg" alt="Maya" /></b>
+    </nav>
+    <section id="chat">
+      <div class="date">Today</div>
+      <article class="mine">
+        Did you make it to the lake?<small>9:36 <em>✓✓</em></small>
+      </article>
+      <article>Just got here. What a drive!<small>9:38</small></article>
+      <article class="photo">
+        <img src="lake.jpg" />
+        <footer>The view from our cabin<small>9:38</small></footer>
+      </article>
+      <article class="mine">
+        How quiet is it out there?<small>9:39 <em>✓✓</em></small>
+      </article>
+      <article>Listen closely… can you hear it?<small>9:40</small></article>
+      <article id="note">
+        <button id="listen" aria-label="Play voice message"></button>
+        <div class="track">
+          <div id="wave"></div>
+          <small id="duration">0:10</small>
+        </div>
+        <small>9:40</small
+        ><button id="quote" aria-label="Quote voice message">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M4 5h7v7l-4 7H4l3-7H4zm10 0h7v7l-4 7h-3l3-7h-3z"
+            />
+          </svg>
+        </button>
+      </article>
+    </section>
+    <div id="bar">
+      <label title="Load audio"
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="M8 13l7-7a2.5 2.5 0 0 1 3.5 3.5L9 19a4.5 4.5 0 0 1-6.4-6.4L13 2.2a6 6 0 0 1 8.5 8.5L11 21"
+          /></svg
+        ><input hidden id="file" type="file" accept="audio/*"
+      /></label>
+      <div id="field">
+        <div id="draft"></div>
+        <svg class="stick" viewBox="0 0 24 24">
+          <path
+            d="M20 17A10 10 0 1 1 8 3Q10 14 21 15L20 17ZM8 3A10 10 0 0 1 21 15"
+          /></svg
+        ><input id="msg" placeholder="Message" autocomplete="off" />
+      </div>
+      <button id="send" aria-label="Send">
+        <svg class="mic" viewBox="0 0 24 24">
+          <rect x="8" y="2" width="8" height="13" rx="4" />
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
+        </svg>
+        <svg viewBox="0 0 24 24"><path d="M12 21V4m-8 8 8-8 8 8" /></svg>
       </button>
     </div>
-    <div class="row">
-      <button id="preview" aria-label="Play selection"></button>
-      <div id="selection">
-        <div id="large"></div>
-        <div id="range">
-          <button aria-label="Start" id="left"></button
-          ><button aria-label="End" id="right"></button>
+    <div id="veil"></div>
+    <dialog id="edit">
+      <div class="head">
+        <button id="cancel" aria-label="Cancel">
+          <svg viewBox="0 0 24 24">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg></button
+        >Quote Voice Message<button id="done" aria-label="Done">
+          <svg viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 6" /></svg>
+        </button>
+      </div>
+      <div class="row">
+        <button id="preview" aria-label="Play selection"></button>
+        <div id="selection">
+          <div id="large"></div>
+          <div id="range">
+            <button aria-label="Start" id="left"></button
+            ><button aria-label="End" id="right"></button>
+          </div>
         </div>
       </div>
-    </div>
-    <div id="times"></div>
-  </dialog>
-</main>
+      <div id="times"></div>
+    </dialog>
+    <div id="touch"></div>
+  </main>
+</div>
 <script src="voice.js"></script>
 <script src="sample.js"></script>
 <script src="demo.js"></script>

@@ -43,7 +43,7 @@ async function load(data) {
   source = new VoiceSource(ctx, buffer, Date.now());
   d = source.duration;
   $("duration").textContent = time(d);
-  bars($("wave"), 36);
+  bars($("wave"), 29);
   bars($("large"), 70);
   icon($("listen"));
   icon($("preview"));
@@ -84,7 +84,21 @@ function openEditor() {
   a = reply?.start ?? 0;
   b = reply?.end ?? d;
   update();
-  $("edit").showModal();
+  $("edit").show();
+  $("chat").inert = $("bar").inert = true;
+  const from = $("note").getBoundingClientRect(),
+    to = $("edit").getBoundingClientRect();
+  $("edit").animate(
+    [
+      {
+        transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px,${from.top + from.height / 2 - to.top - to.height / 2}px) scale(.57,.34)`,
+        opacity: 0.1,
+      },
+      { transform: "translateY(-3px) scale(1.015)", opacity: 1, offset: 0.77 },
+      { transform: "none", opacity: 1 },
+    ],
+    { duration: 420, easing: "cubic-bezier(.22,.74,.28,1)" },
+  );
 }
 $("quote").onclick = $("wave").onclick = openEditor;
 $("listen").onclick = () =>
@@ -123,7 +137,14 @@ sel.onpointermove = (e) => {
   update();
 };
 sel.onlostpointercapture = () => (drag = null);
-$("edit").onclose = () => source.stop();
+$("edit").onclose = () => {
+  $("chat").inert = $("bar").inert = false;
+  source.stop();
+};
+$("veil").onclick = () => $("edit").close();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("edit").open) $("edit").close();
+});
 $("cancel").onclick = () => $("edit").close();
 function snippet(clip) {
   const btn = document.createElement("button");
@@ -152,6 +173,7 @@ $("done").onclick = () => {
   cancel.textContent = "×";
   cancel.onclick = clearDraft;
   $("draft").replaceChildren(snippet(reply), cancel);
+  $("bar").inert = false;
   $("msg").focus();
 };
 const input = $("msg"),
@@ -184,3 +206,55 @@ $("file").onchange = async (e) => {
   }
 };
 load(Uint8Array.from(atob(window.noteData), (x) => x.charCodeAt(0)).buffer);
+
+// Rounded-rectangle lens. The normal of the nearest edge displaces the
+// backdrop along the outer few pixels, leaving the center optically flat.
+function glass(node, id) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.style.cssText = "position:absolute;pointer-events:none;width:0;height:0";
+  svg.setAttribute("aria-hidden", "true");
+  document.body.append(svg);
+  let prev = "";
+  new ResizeObserver(() => {
+    const w = node.offsetWidth,
+      h = node.offsetHeight;
+    if (!w || !h || prev === w + "x" + h) return;
+    prev = w + "x" + h;
+    const r = Math.min(
+      w / 2,
+      h / 2,
+      parseFloat(getComputedStyle(node).borderRadius),
+    );
+    const canvas = document.createElement("canvas");
+    canvas.width = w * 2;
+    canvas.height = h * 2;
+    const c = canvas.getContext("2d"),
+      im = c.createImageData(2 * w, 2 * h);
+    for (let i = 0; i < 4 * w * h; i++) {
+      const x = ((i % (2 * w)) + 0.5 - w) / 2,
+        y = (Math.floor(i / (2 * w)) + 0.5 - h) / 2;
+      const dx = Math.sign(x) * Math.max(0, Math.abs(x) - w / 2 + r);
+      const dy = Math.sign(y) * Math.max(0, Math.abs(y) - h / 2 + r);
+      const l = Math.hypot(dx, dy),
+        t = Math.max(0, Math.min(1, (r - l) / Math.min(r * 0.48, 11)));
+      const amount = (125 * Math.pow(1 - t, 2)) / (l || 1);
+      im.data[4 * i] = 128 - dx * amount;
+      im.data[4 * i + 1] = 128 - dy * amount;
+      im.data[4 * i + 3] = 255;
+    }
+    c.putImageData(im, 0, 0);
+    svg.innerHTML = `<defs><filter id="lens${id}" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="${canvas.toDataURL()}" width="${w}" height="${h}" preserveAspectRatio="none" result="normal"/><feDisplacementMap in="SourceGraphic" in2="normal" scale="19" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+    if (navigator.userAgent.includes("Chrome"))
+      node.style.backdropFilter = `url(#lens${id}) blur(${node.id === "edit" ? 10 : 3.2}px) saturate(1.65) brightness(1.35)`;
+  }).observe(node);
+}
+document
+  .querySelectorAll("nav button,nav>div,#field,#bar label,#send,#edit,#quote")
+  .forEach(glass);
+sel.addEventListener("pointermove", (e) => {
+  if (drag)
+    $("edit").style.setProperty(
+      "--light",
+      e.clientX - $("edit").getBoundingClientRect().left + "px",
+    );
+});

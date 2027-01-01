@@ -5,7 +5,7 @@ import sys
 
 html = Path("index.html").read_text()
 css = Path("style.css").read_text()
-for name, mime in [("inter.woff2","font/woff2"), ("pattern.svg","image/svg+xml"), ("lake.jpg","image/jpeg")]:
+for name, mime in [("inter.woff2","font/woff2"), ("pattern.svg","image/svg+xml"), ("lake.jpg","image/jpeg"), ("maya.jpg","image/jpeg")]:
     url = f"data:{mime};base64," + b64encode(Path(name).read_bytes()).decode()
     css = css.replace(name, url)
     html = html.replace(name, url)

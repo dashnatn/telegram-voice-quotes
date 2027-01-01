@@ -4,7 +4,7 @@ Reply to the three seconds you mean. Drag over the waveform, preview the selecti
 
 [Watch the 12-second demo](VoiceQuotes.mp4) · [Download the project](https://github.com/dashnatn/telegram-voice-quotes/archive/refs/heads/main.zip)
 
-![Selecting a three-second passage](preview.jpg)
+<img src="preview.jpg" width="360" alt="Selecting a three-second passage">
 
 ## Try it
 
@@ -33,4 +33,17 @@ The patch only covers the text fallback. For cross-client playback, resolve the 
 
 ## Credits
 
-[Telegram Web K chat pattern](https://github.com/TelegramOrg/Telegram-web-k/blob/9d427e76a688569596e495ab43873bf05513c45e/public/assets/img/pattern.svg) and client patch under GPLv3, see LICENSE. [Inter](https://rsms.me/inter/) under the SIL Open Font License. [Lake photo](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) via Unsplash. Field sound generated with Sound. Fictional conversation.
+[Telegram Web K chat pattern](https://github.com/TelegramOrg/Telegram-web-k/blob/9d427e76a688569596e495ab43873bf05513c45e/public/assets/img/pattern.svg) and client patch under GPLv3, see LICENSE. [Inter](https://rsms.me/inter/) under the SIL Open Font License. [Avatar](https://images.unsplash.com/photo-1534528741775-53994a69daeb) and [lake photo](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) via Unsplash. Field sound generated with Sound. Fictional conversation.
+
+## Motion capture
+
+The portrait video keeps the whole device in frame. A rounded-rectangle displacement map refracts the chat through glass controls in Chromium. Other browsers use translucent, blurred surfaces. The keyboard and touch indicator are presentation layers in the recording. On a real phone the browser opens its system keyboard.
+
+With Python 3.11+, Playwright Chromium and FFmpeg installed, run the following from the project root.
+
+```sh
+python3 studio/render.py
+sh studio/export.sh
+```
+
+Frames are cached under `studio/frames`. Use a fresh folder there after editing the UI. The capture uses the provided ten-second recording and a 6–9 second selection.
