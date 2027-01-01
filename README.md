@@ -2,7 +2,7 @@
 
 Reply to the three seconds you mean. Drag over the waveform, preview the selection and send a reply. Tap its quote to hear just that passage.
 
-[Watch the 12-second demo](VoiceQuotes.mp4) · [Download the project](https://github.com/dashnatn/telegram-voice-quotes/archive/refs/heads/main.zip)
+[Watch the 13.6-second demo](VoiceQuotes.mp4) · [Download the project](https://github.com/dashnatn/telegram-voice-quotes/archive/refs/heads/main.zip)
 
 <img src="preview.jpg" width="360" alt="Selecting a three-second passage">
 
@@ -33,7 +33,7 @@ The patch only covers the text fallback. For cross-client playback, resolve the 
 
 ## Credits
 
-[Telegram Web K chat pattern](https://github.com/TelegramOrg/Telegram-web-k/blob/9d427e76a688569596e495ab43873bf05513c45e/public/assets/img/pattern.svg) and client patch under GPLv3, see LICENSE. [Inter](https://rsms.me/inter/) under the SIL Open Font License. [Avatar](https://images.unsplash.com/photo-1534528741775-53994a69daeb) and [lake photo](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) via Unsplash. Field sound generated with Sound. Fictional conversation.
+[Telegram Web K chat pattern](https://github.com/TelegramOrg/Telegram-web-k/blob/9d427e76a688569596e495ab43873bf05513c45e/public/assets/img/pattern.svg) and client patch under GPLv3, see LICENSE. [Inter](https://rsms.me/inter/) under the SIL Open Font License. [Avatar](https://images.unsplash.com/photo-1534528741775-53994a69daeb) and [lake photo](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) via Unsplash. Field sound and keyboard clicks generated with Sound. Fictional conversation.
 
 ## Motion capture
 
@@ -46,4 +46,12 @@ python3 studio/render.py
 sh studio/export.sh
 ```
 
-Frames are cached under `studio/frames`. Use a fresh folder there after editing the UI. The capture uses the provided ten-second recording and a 6–9 second selection.
+Frames are cached under `studio/take`. Use a fresh folder there after editing the UI. The capture uses the provided ten-second recording and a 6–9 second selection.
+
+## Keyboard and mobile layout
+
+The video uses a scripted English keyboard. Its letter previews, punctuation layout, word suggestions and clicks follow the frame numbers in [timing.json](studio/timing.json). The recording plays the quoted three seconds starting at 9.4 s. The close-up sounds are original samples, not system audio extracted from an iPhone.
+
+Phones use the system keyboard and respect its sound settings. Desktop browsers with a fine pointer and no touch input add key feedback on physical key presses. The app uses [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport) to keep the input above a docked keyboard and [WebKit safe area insets](https://webkit.org/blog/7929/designing-websites-for-iphone-x/) around the display edges.
+
+Run `python3 mobile_test.py` to check five portrait widths in Chromium with touch enabled and a simulated viewport reduction. This checks layout geometry, not a physical iOS keyboard or Safari.

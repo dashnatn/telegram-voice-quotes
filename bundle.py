@@ -10,7 +10,7 @@ for name, mime in [("inter.woff2","font/woff2"), ("pattern.svg","image/svg+xml")
     css = css.replace(name, url)
     html = html.replace(name, url)
 html = html.replace('<link rel="stylesheet" href="style.css" />', '<style>'+css+'</style>')
-for name in ["voice.js","sample.js","demo.js"]:
+for name in ["voice.js","sample.js","clicks.js","demo.js"]:
     html = html.replace(f'<script src="{name}"></script>', '<script>'+Path(name).read_text()+'</script>')
 assert 'src="' + 'demo.js' not in html and 'href="style.css"' not in html
 Path(sys.argv[1]).write_text(html)

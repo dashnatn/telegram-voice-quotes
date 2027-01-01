@@ -2,87 +2,143 @@
   position: absolute;
   z-index: 4;
   width: 100%;
-  height: 284px;
+  height: 315px;
   bottom: 0;
-  background: linear-gradient(145deg, #34333ae8, #1c1c23fa);
-  backdrop-filter: blur(19px);
-  border-radius: 24px 24px 0 0;
-  padding: 0 6px;
-  box-shadow: inset 0 1px 1px #fff3;
-  transform: translateY(100%);
-}
-#keyboard div {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 8px;
-}
-#keyboard i {
-  font: 23px Inter;
-  height: 40px;
-  width: 33px;
-  display: grid;
-  place-items: center;
-  background: #63626a;
-  border-radius: 9px;
+  background: linear-gradient(145deg, #424149ca, #242328de 72%), #16151a9c;
+  backdrop-filter: blur(24px) saturate(1.7);
+  border-radius: 27px 27px 0 0;
   box-shadow:
-    0 1px 2px #111,
-    inset 0 1px 1px #fff2;
+    inset 0 1px 1px #fff3,
+    inset 1px 0 0.7px #ffffff18;
+  transform: translateY(100%);
+  color: #fff;
+  font-family: Inter, sans-serif;
 }
-#keyboard.caps i:not(.space, .num) {
-  text-transform: uppercase;
+#keyboard .predict,
+#keyboard .base,
+#keyboard .line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 #keyboard .predict {
-  height: 36px;
-  margin-bottom: 3px;
+  height: 44px;
+  padding: 1px 5px 0;
 }
 #keyboard b {
-  font: 16px Inter;
+  font: 400 16px Inter;
+  letter-spacing: -0.4px;
   flex: 1;
   text-align: center;
-  border-right: 1px solid #fff3;
+  border-right: 1px solid #ffffff27;
 }
 #keyboard b:last-child {
   border: 0;
 }
-#keyboard i.mod {
+#keyboard .line {
+  gap: 5.5px;
+  margin: 0 4px 10px;
+  height: 42px;
+}
+#keyboard i {
+  height: 42px;
+  width: calc((100% - 49.5px) / 10);
+  display: grid;
+  place-items: center;
+  font: 400 23px/1 Inter;
+  letter-spacing: -0.7px;
+  padding-bottom: 3px;
+  background: linear-gradient(#ffffff08, #ffffff02), #ffffff36;
+  border-radius: 9px;
+  box-shadow:
+    0 0.6px 0.6px #0005,
+    inset 0 1px 0.7px #ffffff18;
+}
+#keyboard.caps .r0 i,
+#keyboard.caps .r1 i,
+#keyboard.caps .r2 i {
+  text-transform: uppercase;
+  font-size: 21px;
+  padding-bottom: 0;
+}
+#keyboard i:has(svg),
+#keyboard .r3 i,
+#keyboard i[data-key="#+="] {
+  padding: 0;
+}
+#keyboard .r2 i:first-child,
+#keyboard .r2 i:last-child {
   width: 44px;
-  background: #414148;
-  font-size: 19px;
+  font-size: 15px;
+  letter-spacing: -0.5px;
 }
-#keyboard i.mod:first-child {
-  margin-right: 8px;
+#keyboard .r2 i:first-child {
+  margin-right: auto;
 }
-#keyboard i.mod:last-child {
-  margin-left: 8px;
+#keyboard .r2 i:last-child {
+  margin-left: auto;
 }
-#keyboard i.num {
-  width: 89px;
-  background: #43434b;
-  font-size: 16px;
+#keyboard.numbers .r2 i:not(:first-child, :last-child) {
+  width: 49px;
 }
-#keyboard .space {
+#keyboard.numbers .r0 i,
+#keyboard.numbers .r1 i,
+#keyboard.numbers .r2 i:not(:first-child, :last-child) {
+  padding: 0;
+  font-size: 21px;
+}
+#keyboard .r3 i {
+  font-size: 17px;
+}
+#keyboard .r3 i:first-child,
+#keyboard .r3 i:nth-child(2) {
+  width: 43px;
+}
+#keyboard .r3 i:last-child {
+  width: 90px;
+}
+#keyboard .r3 i:nth-child(3) {
   flex: 1;
-  font-size: 16px;
+}
+#keyboard svg {
+  width: 22px;
+  stroke-width: 1.75;
 }
 #keyboard .base {
+  height: 44px;
   justify-content: space-between;
-  margin: 13px 22px;
+  margin: 0 34px;
 }
 #keyboard .base svg {
-  stroke-width: 1.6;
   width: 26px;
+  stroke-width: 1.55;
+}
+#keyboard.caps [data-key="shift"] svg {
+  fill: white;
 }
 #keyboard i.hit {
-  background: #aaa8b2;
-  transform: scale(1.09);
+  background: #aaaab1;
+  color: #171719;
 }
-#bar.raised {
-  padding-bottom: 6px;
+#keyboard .pop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 64px;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #97979f, #68676e);
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -1px;
+  box-shadow:
+    0 3px 8px #0005,
+    inset 0 1px 1px #fff6;
+  transform-origin: 50% 100%;
+  opacity: 0;
 }
-#bar.raised:after {
-  display: none;
+#bar:after {
+  opacity: var(--home, 0.83);
 }
 #bar.raised #field:after {
   content: "";
@@ -93,6 +149,13 @@
   height: 21px;
   border-radius: 1px;
   background: #229bff;
+}
+#draft {
+  overflow: hidden;
+}
+#draft:not(:empty) {
+  animation: none;
+  padding-top: 0;
 }
 #msg {
   caret-color: transparent !important;

@@ -920,3 +920,95 @@ main:before {
     center/contain no-repeat;
   margin: 0;
 }
+
+/* On a handset the browser supplies the status area and input method. */
+@media (max-width: 479px), (pointer: coarse) and (max-height: 500px) {
+  html,
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #050407;
+  }
+  body {
+    position: fixed;
+    inset: 0;
+  }
+  #device {
+    position: absolute;
+    top: var(--visible-top, 0);
+    left: 0;
+    width: 100%;
+    height: var(--visible-height, 100dvh);
+  }
+  main {
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+      env(safe-area-inset-left);
+  }
+  #device:before,
+  #device:after,
+  #keys,
+  header,
+  #bar:after {
+    display: none;
+  }
+  nav {
+    padding-top: 7px;
+  }
+  #bar {
+    padding-bottom: max(7px, env(safe-area-inset-bottom));
+  }
+  #bar input {
+    font-size: 17px;
+  }
+  #chat {
+    overscroll-behavior: contain;
+    overflow-anchor: none;
+  }
+  #chat article {
+    max-width: 90%;
+  }
+  #note {
+    max-width: calc(100% - 51px);
+  }
+  #draft .snip {
+    min-width: 0;
+    width: auto;
+    flex: 1;
+  }
+  #draft .snip div {
+    min-width: 0;
+  }
+  #draft > button:last-child {
+    width: 30px;
+    height: 30px;
+  }
+  #edit {
+    bottom: max(15px, calc(env(safe-area-inset-bottom) + 10px));
+    max-height: 95%;
+  }
+  .ime #bar {
+    padding-bottom: 6px;
+  }
+  .ime nav {
+    padding-top: 2px;
+  }
+  #msg {
+    min-width: 0;
+  }
+  #field {
+    min-height: 43px;
+  }
+  .short nav {
+    display: none;
+  }
+  .short #bar {
+    padding-top: 1px;
+  }
+  .short #draft:not(:empty) {
+    padding-top: 3px;
+  }
+  .short #draft .clip {
+    display: none;
+  }
+}

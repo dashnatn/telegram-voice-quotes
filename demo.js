@@ -174,7 +174,7 @@ $("done").onclick = () => {
   cancel.onclick = clearDraft;
   $("draft").replaceChildren(snippet(reply), cancel);
   $("bar").inert = false;
-  $("msg").focus();
+  $("msg").focus({ preventScroll: true });
 };
 const input = $("msg"),
   send = $("send");
@@ -258,3 +258,80 @@ sel.addEventListener("pointermove", (e) => {
       e.clientX - $("edit").getBoundingClientRect().left + "px",
     );
 });
+
+// Safari can pan and shrink the visual viewport while the layout viewport stays put.
+const handset = matchMedia(
+  "(max-width:479px), (pointer:coarse) and (max-height:500px)",
+);
+const device = $("device"),
+  chat = $("chat");
+let scheduledViewport;
+function followViewport() {
+  cancelAnimationFrame(scheduledViewport);
+  scheduledViewport = requestAnimationFrame(() => {
+    if (!handset.matches || !window.visualViewport) return;
+    const v = window.visualViewport;
+    if (Math.abs(v.scale - 1) > 0.02) return;
+    const pinned = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 24;
+    device.style.setProperty("--visible-top", v.offsetTop + "px");
+    device.style.setProperty("--visible-height", v.height + "px");
+    device.classList.toggle("ime", innerHeight - v.height > 90);
+    device.classList.toggle("short", v.height < 310);
+    if (pinned || document.activeElement === input)
+      chat.scrollTop = chat.scrollHeight;
+  });
+}
+for (const type of ["scroll", "resize"])
+  window.visualViewport?.addEventListener(type, followViewport);
+window.addEventListener("resize", followViewport);
+input.addEventListener("focus", followViewport);
+input.addEventListener("blur", followViewport);
+followViewport();
+if (handset.matches) chat.scrollTop = chat.scrollHeight;
+
+// A touchscreen uses its own keyboard feedback. Only add clicks for a physical keyboard.
+if (
+  matchMedia("(pointer:fine)").matches &&
+  !navigator.maxTouchPoints &&
+  window.keySamples
+) {
+  const sounds = new Map();
+  for (const [name, bytes] of Object.entries(window.keySamples)) {
+    ctx
+      .decodeAudioData(
+        Uint8Array.from(atob(bytes), (c) => c.charCodeAt(0)).buffer,
+      )
+      .then((buffer) => sounds.set(name, buffer))
+      .catch(() => {});
+  }
+  input.addEventListener("keydown", (event) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.isComposing ||
+      event.repeat
+    )
+      return;
+    const key = event.key;
+    if (key.length !== 1 && key !== "Backspace") return;
+    const name =
+      key === " "
+        ? "space"
+        : key === "Backspace"
+          ? "mode"
+          : Math.random() > 0.5
+            ? "tap"
+            : "soft";
+    if (!sounds.has(name)) return;
+    ctx.resume();
+    const click = ctx.createBufferSource(),
+      level = ctx.createGain();
+    click.buffer = sounds.get(name);
+    click.playbackRate.value =
+      (name === "space" ? 0.79 : 0.92) * (0.92 + Math.random() * 0.12);
+    level.gain.value = 0.65;
+    click.connect(level).connect(ctx.destination);
+    click.start();
+  });
+}

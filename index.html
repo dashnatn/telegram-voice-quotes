@@ -82,7 +82,13 @@
           <path
             d="M20 17A10 10 0 1 1 8 3Q10 14 21 15L20 17ZM8 3A10 10 0 0 1 21 15"
           /></svg
-        ><input id="msg" placeholder="Message" autocomplete="off" />
+        ><input
+          enterkeyhint="send"
+          autocapitalize="sentences"
+          id="msg"
+          placeholder="Message"
+          autocomplete="off"
+        />
       </div>
       <button id="send" aria-label="Send">
         <svg class="mic" viewBox="0 0 24 24">
@@ -120,4 +126,5 @@
 </div>
 <script src="voice.js"></script>
 <script src="sample.js"></script>
+<script src="clicks.js"></script>
 <script src="demo.js"></script>
